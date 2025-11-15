@@ -11,17 +11,7 @@ private:
 
 public:
 
-    std::string getAuthor() const {
-        return author;
-    }
-
-    std::string getPublisher() const {
-        return publisher;
-    }
-
-    int getYear() const {
-        return year;
-    }
+    
 
     Book(const std::string& author,const std::string& name, const std::string& publisher, int year, int number_page) {
         this->author = author;
@@ -40,15 +30,12 @@ public:
     }
 
   
-
-};
-
-  void SearchByAuthor(const std::vector<Book>& library, const std::string& author_name) {
+    static void SearchByAuthor(const std::vector<Book>& library, const std::string& author_name) {
         std::cout << "\n======= Поиск книг автора " << author_name << " ======" << std::endl;
         bool found = false;
 
         for (const auto& book : library) {
-            if (book.getAuthor() == author_name) {
+            if (book.author == author_name) {
                 book.printInfo();
                 found = true;
             }
@@ -57,14 +44,14 @@ public:
         if (!found) {
             std::cout << "Книги данного автора не найдены." << std::endl;
         }
-  }
+    }
 
-  void SearchByPublisher(const std::vector<Book>& library, const std::string& publisher) {
+    static void SearchByPublisher(const std::vector<Book>& library, const std::string& publisher) {
       std::cout << "\n======= Поиск книг по изданию " << publisher << " ======" << std::endl;
       bool found = false;
 
       for (const auto& book : library) {
-          if (book.getPublisher() == publisher) {
+          if (book.publisher == publisher) {
               book.printInfo();
               found = true;
           }
@@ -73,14 +60,14 @@ public:
       if (!found) {
           std::cout << "Книги данного издания не найдены." << std::endl;
       }
-  }
+    }
 
-  void SearchByYear(const std::vector<Book>& library, int year) {
+    static void SearchByYear(const std::vector<Book>& library, int year) {
       std::cout << "\n======= Поиск книг по году создания " << year << " ======" << std::endl;
       bool found = false;
 
       for (const auto& book : library) {
-          if (book.getYear() == year) {
+          if (book.year == year) {
               book.printInfo();
               found = true;
           }
@@ -89,7 +76,10 @@ public:
       if (!found) {
           std::cout << "Книги данного года создания не найдена(ы)." << std::endl;
       }
-  }
+    }
+};
+
+
 
 int main()
 {
@@ -108,11 +98,11 @@ int main()
        { "А.И. Солженицын", "Архипелаг ГУЛАГ", "YMCA Press", 1973, 600 }
     };
 
-    SearchByAuthor(library, "Л.Н. Толстой");
+    Book::SearchByAuthor(library, "Л.Н. Толстой");
 
-    SearchByPublisher(library, "Эксмо");
+    Book::SearchByPublisher(library, "Эксмо");
 
-    SearchByYear(library, 1973);
+    Book::SearchByYear(library, 1973);
 
 }
 
