@@ -17,7 +17,7 @@ public:
 
 class Dog : public Pet{
 public:
-	Dog(const std::string& name, const std::string& type) : name(name), type(type) {};
+	Dog(const std::string& name, const std::string& type) :Pet( name, type) {};
 
 	void sound() const override {
 		std::cout << "Gav Gav" << std::endl;
@@ -30,7 +30,7 @@ public:
 
 class Cat : public Pet{
 public:
-	Cat(const std::string& name, const std::string& type) : name(name), type(type) {};
+	Cat(const std::string& name, const std::string& type) :Pet(name, type) {};
 
 	void sound() const override {
 		std::cout << "Mya Mya" << std::endl;
@@ -43,7 +43,7 @@ public:
 
 class Hamster : public Pet{
 public:
-	Hamster(const std::string& name, const std::string& type) : name(name), type(type) {};
+	Hamster(const std::string& name, const std::string& type) :Pet(name, type) {};
 
 	void sound() const override {
 		std::cout << "Hmm Hmm" << std::endl;
@@ -56,7 +56,7 @@ public:
 
 class Parrot : public Pet{
 public:
-	Parrot(const std::string& name, const std::string& type) : name(name), type(type) {};
+	Parrot(const std::string& name, const std::string& type) :Pet(name, type) {};
 
 	void sound() const override {
 		std::cout << "Kir Kir" << std::endl;
@@ -76,7 +76,7 @@ int main()
 
 	dog.sound();
 	dog.show();
-	dog.type()
+	dog.type();
 
 	
 }
