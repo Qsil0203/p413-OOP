@@ -12,7 +12,7 @@ public:
 
 	virtual void sound() const {}
 	virtual void show() const {}
-	virtual void type() const {}
+	virtual void typePet() const {}
 };
 
 class Dog : public Pet{
@@ -20,11 +20,15 @@ public:
 	Dog(const std::string& name, const std::string& type) :Pet( name, type) {};
 
 	void sound() const override {
-		std::cout << "Gav Gav" << std::endl;
+		std::cout << "Pet sound: Gav Gav" << std::endl;
 	}
 
 	void show() const override {
 		std::cout << "Pet name: " << name << std::endl;
+	}
+
+	void typePet() const override {
+		std::cout << "Type pet: " << type << std::endl;
 	}
 };
 
@@ -33,11 +37,15 @@ public:
 	Cat(const std::string& name, const std::string& type) :Pet(name, type) {};
 
 	void sound() const override {
-		std::cout << "Mya Mya" << std::endl;
+		std::cout << "Pet sound: Mya Mya" << std::endl;
 	}
 
 	void show() const override {
 		std::cout << "Pet name: " << name << std::endl;
+	}
+
+	void typePet() const override {
+		std::cout << "Type pet: " << type << std::endl;
 	}
 };
 
@@ -46,11 +54,15 @@ public:
 	Hamster(const std::string& name, const std::string& type) :Pet(name, type) {};
 
 	void sound() const override {
-		std::cout << "Hmm Hmm" << std::endl;
+		std::cout << "Pet sound: Hmm Hmm" << std::endl;
 	}
 
 	void show() const override {
 		std::cout << "Pet name: " << name << std::endl;
+	}
+
+	void typePet() const override {
+		std::cout << "Type pet: " << type << std::endl;
 	}
 };
 
@@ -59,25 +71,45 @@ public:
 	Parrot(const std::string& name, const std::string& type) :Pet(name, type) {};
 
 	void sound() const override {
-		std::cout << "Kir Kir" << std::endl;
+		std::cout << "Pet sound: Kir Kir" << std::endl;
 	}
 
 	void show() const override {
 		std::cout << "Pet name: " << name << std::endl;
 	}
+
+	void typePet() const override {
+		std::cout << "Type pet: " << type << std::endl;
+	}
 };
 
 int main()
 {
-	Dog dog("Peta");
-	Cat cat("Vasya");
-	Hamster hamster("Kolya");
-	Parrot parrot("Tolya");
+	Dog dog("Peta", "Dog");
+	Cat cat("Vasya", "Cat");
+	Hamster hamster("Kolya", "Hamster");
+	Parrot parrot("Tolya", "Parrot");
 
 	dog.sound();
 	dog.show();
-	dog.type();
+	dog.typePet();
 
-	
+	std::cout << "\n";
+
+	cat.sound();
+	cat.show();
+	cat.typePet();
+
+	std::cout << "\n";
+
+	hamster.sound();
+	hamster.show();
+	hamster.typePet();
+
+	std::cout << "\n";
+
+	parrot.sound();
+	parrot.show();
+	parrot.typePet();
 }
 
